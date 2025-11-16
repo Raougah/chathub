@@ -79,44 +79,11 @@ public class ClientHandle {
     public String listen(){
         try {
             String request = bf.readLine();
-            if (request.equals("listen_groupe")){
-                return "listen_group:"+listen_groupe();
-            }
-            if (request.equals("listen_users")){
-                return "listen_users:"+listen_users();
-            }
-            if (request.equals("listen_messages")){
-                return "listen_messages:"+listen_messages();
-            }
+            String answer = bf.readLine();
+            return request +":"+answer;
         } catch (IOException ex) {
             System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         return "-1";
     }
-    public String listen_groupe(){
-        try { 
-            String new_groupe = bf.readLine();
-            return new_groupe;
-        } catch (IOException ex) {
-            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
-        return "-1";
-    }
-        public String listen_users() {
-        try {
-
-            return bf.readLine();
-        } catch (IOException ex) {
-            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }return "-1";
-}
-        public String listen_messages() {
-        try {
-
-            return bf.readLine();
-        } catch (IOException ex) {
-            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }return "-1";
-}
-
 }

@@ -90,7 +90,23 @@ public class ServerHandle {
             // create a Statement
             try (Statement stmt = conn.createStatement()) {
                 try (ResultSet rs = stmt.executeQuery("INSERT INTO message(id_groupe, id_user,content) VALUES ('"+id_groupe+"','"+id_user+"','"+message+"')")) {
-                    return "0";
+                } catch (SQLException ex) {
+                    System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                    return "-1";
+                }
+            } catch (SQLException ex) {
+                System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                return "-1";
+            }
+        } catch (SQLException ex) {
+            System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
+            // create a Statement
+            try (Statement stmt = conn.createStatement()) {
+                try (ResultSet rs = stmt.executeQuery("Select username FROM users WHERE id_user ='"+id_user+"'")) {
+                    rs.first();
+                    return rs.getNString("username");
                 } catch (SQLException ex) {
                     System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                     return "-1";
@@ -113,6 +129,30 @@ public class ServerHandle {
                     String res = "";
                     while (rs.next()) {
                         res+=","+rs.getString("username");
+                }
+                    return res;
+                } catch (SQLException ex) {
+                    System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                    return "-1";
+                }
+            } catch (SQLException ex) {
+                System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                return "-1";
+            }
+        } catch (SQLException ex) {
+            System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return "-1";
+        }
+
+    }
+    public String get_groupe_members(String id_groupe){
+        try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
+            // create a Statement
+            try (Statement stmt = conn.createStatement()) {
+                try (ResultSet rs = stmt.executeQuery("SELECT id_user FROM membre WHERE id_groupe = '"+id_groupe+"'" )) {
+                    String res = "";
+                    while (rs.next()) {
+                        res+=rs.getString("id_user")+",";
                 }
                     return res;
                 } catch (SQLException ex) {

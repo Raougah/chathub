@@ -111,7 +111,7 @@ public class homeScreen extends javax.swing.JFrame {
             while (true){
                 String[] answer = new ClientHandle(this.bf,this.pw).listen().split(":", 2);
                 new Thread(() -> {
-                    if (answer[0].equals("listen_group")){
+                    if (answer[0].equals("listen_groupe")){
                         String[] idg = answer[1].split(":", 2);
                         SwingUtilities.invokeLater(() -> {
                             DefaultListModel<Group> list = (DefaultListModel<Group>) groupList.getModel();
@@ -126,6 +126,27 @@ public class homeScreen extends javax.swing.JFrame {
                     if (answer[0].equals("listen_messages")){
                         SwingUtilities.invokeLater(() -> {
                             initMessages(answer[1]);
+                            });
+                        }
+                    if (answer[0].equals("listen_message")){
+                        SwingUtilities.invokeLater(() -> {
+                            String[] parts = answer[1].split(",");
+                            if (parts[0].equals(id_user)){
+                                JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                                label.setAlignmentX(Component.RIGHT_ALIGNMENT);
+                                label.setBackground(Color.BLUE);
+                                label.setOpaque(true);
+                                messagePanel.add(label);
+                                messagePanel.add(Box.createVerticalStrut(5));
+                            }else{
+                                JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                                label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                                label.setBackground(Color.RED);
+                                label.setOpaque(true);
+                                messagePanel.add(label);
+                                messagePanel.add(Box.createVerticalStrut(5));
+                                }
+                            jScrollPane2.setViewportView(messagePanel);
                             });
                         }
                 }).start();

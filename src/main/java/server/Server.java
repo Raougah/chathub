@@ -33,6 +33,17 @@ public class Server extends Thread {
             }
             
         }
+        public void update_messages(String message,String[] users){
+            for(String user :users){
+                for(Client client:clients){
+                    if (user.equals(client.id_user)){
+                        client.pw.println("listen_message");                 
+                        client.pw.println(message);
+                    }
+                }
+            }
+            
+        }
 	@Override
 	public void run() {	
 	try { 
@@ -64,7 +75,9 @@ public class Server extends Thread {
                         String id_user = bf.readLine();
                         String id_groupe = bf.readLine();
                         String message = bf.readLine();
-                        String id = handle.send_message(id_user, message,id_groupe);
+                        String username = handle.send_message(id_user, message,id_groupe);
+                        String members = handle.get_groupe_members(id_groupe);
+                        update_messages(id_user+","+username+","+message,members.split(","));
                     }
                 case "get_groupes" ->                     {
                         String id = bf.readLine();
