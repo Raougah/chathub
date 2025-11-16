@@ -22,7 +22,17 @@ public class Server extends Thread {
 	public Server(Socket Soc) {
 	this.Soc = Soc;
 	}
-
+        public void update_groupes(String groupe,String[] users){
+            for(String user :users){
+                for(Client client:clients){
+                    if (user.equals(client.id_user)){
+                        client.pw.println("listen_groupe");                 
+                        client.pw.println(groupe);
+                    }
+                }
+            }
+            
+        }
 	@Override
 	public void run() {	
 	try { 
@@ -30,6 +40,7 @@ public class Server extends Thread {
 	BufferedReader bf = new BufferedReader(new InputStreamReader(Soc.getInputStream()));
 
 	PrintWriter pw = new PrintWriter(Soc.getOutputStream(), true);
+        ServerHandle handle = new ServerHandle();
         while(true){
            String request=bf.readLine();
         
@@ -37,7 +48,7 @@ public class Server extends Thread {
                 case "login" ->                     {
                         String username = bf.readLine();
                         String password = bf.readLine();
-                        String id = new login_verif().verif_cred(username, password);
+                        String id = handle.login_verif(username, password);
                         if(!id.equals("-1")){
                             clients.add(new Client(id,username,pw));
                         }           
@@ -46,17 +57,23 @@ public class Server extends Thread {
                 case "register" ->                     {
                         String username = bf.readLine();
                         String password = bf.readLine();
-                        String id = new register_verif().verif_cred(username, password);
+                        String id = handle.register_verif(username, password);
                         pw.println(id);
                     }
-                case "message" ->                     {
+                case "send_message" ->                     {
+                        String id_user = bf.readLine();
+                        String id_groupe = bf.readLine();
+                        String message = bf.readLine();
+                        String id = handle.send_message(id_user, message,id_groupe);
+                    }
+                case "get_groupes" ->                     {
                         String id = bf.readLine();
-                        String text = new get_groupes().get_groupes(id);
+                        String text = handle.get_groupes(id);
                         pw.println(text);
                     }
                 case "get_users" ->                     {
                     
-                        String text = new get_users().get_users();
+                        String text = handle.get_users();
                         pw.println(text);
                         System.out.println(text);
                     }

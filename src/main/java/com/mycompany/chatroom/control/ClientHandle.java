@@ -18,6 +18,8 @@ public class ClientHandle {
         this.pw = pw;
     }
     
+    
+    
     public String login(String username,String password){
         try {
             pw.println("login");
@@ -40,21 +42,26 @@ public class ClientHandle {
         }
         return "-1";
     }
-    public String send_message(String id_user,String message,String id_groupe){
+    public void send_message(String id_user,String message,String id_groupe){
+        pw.println("send_message");
+        pw.println(id_user);
+        pw.println(id_groupe);
+        pw.println(message);
+
+    }
+    public String get_groupes(String id_user){
         try {
-            pw.println("message");
+            pw.println("get_groupes");
             pw.println(id_user);
-            pw.println(id_groupe);
-            pw.println(message);
             return bf.readLine();
         } catch (IOException ex) {
             System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         return "-1";
     }
-    public String get_groupes(String id_user){
+    public String change_groupe(String id_user){
         try {
-            pw.println("message");
+            pw.println("get_groupes");
             pw.println(id_user);
             return bf.readLine();
         } catch (IOException ex) {
@@ -70,8 +77,19 @@ public class ClientHandle {
             return bf.readLine();
         } catch (IOException ex) {
             System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }return "-1";
+}
+    public String listen_groupe(){
+        try {
+            String request = bf.readLine();
+            String new_groupe = bf.readLine();
+            if (request.equals("listen_groupe")){
+                return new_groupe;
+            }
+            return "no_new_groupe";
+        } catch (IOException ex) {
+            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         return "-1";
     }
-    
 }

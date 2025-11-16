@@ -9,8 +9,12 @@ import com.mycompany.chatroom.control.ClientHandle;
 import com.mycompany.chatroom.models.Group;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Rectangle;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.DefaultListCellRenderer;
@@ -18,6 +22,7 @@ import javax.swing.DefaultListModel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -30,6 +35,8 @@ public class homeScreen extends javax.swing.JFrame {
     private String id_groupe;
     private BufferedReader bf;
     private PrintWriter pw;
+    private JList<Group> groupList;
+    
     /**
      * Creates new form homeScreen
      */
@@ -45,21 +52,16 @@ public class homeScreen extends javax.swing.JFrame {
         listPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         String groupes = new ClientHandle(this.bf,this.pw).get_groupes(this.id_user);
         DefaultListModel<Group> model = new DefaultListModel<>();
-
+        
         if (groupes != null && !groupes.isBlank()) {
-            // split on commas or semicolons (trim whitespace)
-            String[] parts = groupes.split("[,;]\\s*");
+            String[] parts = groupes.split(",");
             for (String p : parts) {
                 p = p.trim();
                 if (p.isEmpty()) continue;
-                if (p.contains(":") || p.contains("|")) {
-                    String delim = p.contains(":") ? ":" : "\\|";
-                    String[] kv = p.split(delim, 2);
-                        int gid = Integer.parseInt(kv[0].trim());
-                        String name = kv.length > 1 ? kv[1].trim() : ("Group " + gid);
-                        model.addElement(new Group(gid, name));
-
-                }
+                    String[] kv = p.split(":", 2);
+                    String gid = kv[0].trim();
+                    String name = kv.length > 1 ? kv[1].trim() : ("Group " + gid);
+                    model.addElement(new Group(gid, name));
             }
         }
         JList<Group> groupList = new JList<>(model);
@@ -85,11 +87,32 @@ public class homeScreen extends javax.swing.JFrame {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 if (evt.getClickCount() == 1) {
-                    
+                    message.setText("");
+                    int idx = groupList.locationToIndex(evt.getPoint());
+                    if (idx != -1) {
+                        Rectangle cellBounds = groupList.getCellBounds(idx, idx);
+                        if (cellBounds != null && cellBounds.contains(evt.getPoint())) {
+                            Group clicked = ((DefaultListModel<Group>) groupList.getModel()).getElementAt(idx);
+                            id_groupe = clicked.getId();
+                        }
+                    }
                 }
             }
         });
         jScrollPane1.setViewportView(groupList);
+        new Thread(() -> {
+            while (true){
+                String group = new ClientHandle(this.bf,this.pw).listen_groupe();
+                if (!group.equals("no_new_groupe")){
+                    String[] samaka = group.split(":", 2);
+                    SwingUtilities.invokeLater(() -> {
+                        DefaultListModel<Group> list = (DefaultListModel<Group>) groupList.getModel();
+                        list.addElement(new Group(samaka[0],samaka[1]));
+                    });
+                } 
+            }
+                
+            }).start();
     }
 
     /**
@@ -159,7 +182,8 @@ public class homeScreen extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void sendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sendActionPerformed
-                // TODO add your handling code here:
+            new ClientHandle(this.bf,this.pw).send_message(this.id_user,message.getText(),this.id_groupe);
+            message.setText("");
     }//GEN-LAST:event_sendActionPerformed
 
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed

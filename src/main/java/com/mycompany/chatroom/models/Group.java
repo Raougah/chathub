@@ -9,15 +9,15 @@ package com.mycompany.chatroom.models;
  * @author abdou
  */
 public class Group {
-    private int id;
+    private String id;
     private String title;
 
-    public Group(int id, String title) {
+    public Group(String id, String title) {
         this.id = id;
         this.title = title;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
