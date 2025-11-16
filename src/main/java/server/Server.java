@@ -98,9 +98,10 @@ public class Server extends Thread {
                         System.out.println(text);
                     }
                  case "add_group" ->                     {
-                        String id_groupe = bf.readLine();
-                        String text = handle.get_messages(id_groupe);
-                        pw.println("listen_messages");  
+                        String Title = bf.readLine();
+                        String ids = bf.readLine();
+                        String text = handle.add_group(Title ,ids);
+                        pw.println("listen_groups");  
                         pw.println(text);
                         System.out.println(text);
                     }
