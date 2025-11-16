@@ -1,29 +1,9 @@
-<<<<<<< HEAD
-com\mycompany\chatroom\view\add$1.class
-server\get_users.class
-com\mycompany\chatroom\view\homeScreen$1.class
-server\get_groupes.class
-com\mycompany\chatroom\models\Group.class
-server\register_verif.class
-com\mycompany\chatroom\view\homeScreen$2.class
-com\mycompany\chatroom\view\add$3.class
-com\mycompany\chatroom\view\homeScreen$4.class
-server\Client.class
-com\mycompany\chatroom\view\add.class
-server\Server.class
-com\mycompany\chatroom\view\homeScreen.class
-server\login_verif.class
-com\mycompany\chatroom\view\add$2.class
-com\mycompany\chatroom\control\ClientHandle.class
-com\mycompany\chatroom\view\homeScreen$3.class
-=======
 com/mycompany/chatroom/view/homeScreen$2.class
 com/mycompany/chatroom/control/ClientHandle.class
 server/Server.class
-com/mycompany/chatroom/view/homeScreen$1.class
-server/Client.class
 com/mycompany/chatroom/models/Group.class
-com/mycompany/chatroom/view/homeScreen.class
 com/mycompany/chatroom/view/homeScreen$3.class
 server/ServerHandle.class
->>>>>>> 0c5a8319c497eb5c06979ce9127316cd1c172e99
+com/mycompany/chatroom/view/homeScreen$1.class
+server/Client.class
+com/mycompany/chatroom/view/homeScreen.class

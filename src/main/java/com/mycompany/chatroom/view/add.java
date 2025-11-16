@@ -14,6 +14,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -29,29 +30,13 @@ public class add extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(add.class.getName());
    
     
-    public add(BufferedReader bf,PrintWriter pw,String id) {
+    public add(BufferedReader bf,PrintWriter pw,String id,String users) {
         initComponents();
        this.pw=pw;
        this.bf=bf;
        this.id_user=id;
+       System.out.println(users);
          String title= grp_title.getText();
-     String userss = new ClientHandle(this.bf,this.pw).get_users();
-     System.out.print(userss);
-     jPanel1.setLayout(new BoxLayout(jPanel1, BoxLayout.Y_AXIS));
-     jPanel1.setBorder(BorderFactory.createTitledBorder("Available Users"));
-     
-     buttonGroup = new ButtonGroup();
-     userButtons = new JRadioButton[userss.length()];
-     
-     String[] parts = userss.split("[,;]\\s*");
-        for (int i = 0; i < userss.length() ; i++) {
-            userButtons[i] = new JRadioButton(parts[i]);
-                buttonGroup.add(userButtons[i]);
-                jPanel1.add(userButtons[i]);
-            // TODO add your handling code here:
-        }
-        jPanel1.revalidate();
-    jPanel1.repaint();
     }
     /**
      * Creates new form add

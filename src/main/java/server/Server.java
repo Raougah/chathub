@@ -74,6 +74,7 @@ public class Server extends Thread {
                 case "get_users" ->                     {
                     
                         String text = handle.get_users();
+                        pw.println("listen_users");  
                         pw.println(text);
                         System.out.println(text);
                     }
