@@ -153,4 +153,28 @@ public class ServerHandle {
         }
 
     }
-}
+     public String add_group(String Title ,String ids){
+        try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
+            // create a Statement
+            try (Statement stmt = conn.createStatement()) {
+                try (ResultSet rs = stmt.executeQuery("INSERT INTO groupes(title) VALUES ('"+Title+"')" )) {
+                    System.out.print(ids);
+                     try (ResultSet rsa = stmt.executeQuery("INSERT INTO member(id_user,id_groupe) VALUES ('"+ids+"', select id_groupe FROM groupes WHERE titre= '"+Title+"')" )){
+                         System.out.print(ids);
+                     }
+                } catch (SQLException ex) {
+                    System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                    return "-1";
+                }
+            } catch (SQLException ex) {
+                System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                return "-1";
+            }
+        } catch (SQLException ex) {
+            System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return "-1";
+        }
+        return null;
+
+     }}  
+

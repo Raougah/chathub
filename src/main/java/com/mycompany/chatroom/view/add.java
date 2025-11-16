@@ -175,7 +175,8 @@ public class add extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void confirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmActionPerformed
-        
+     String groupe = new ClientHandle(this.bf,this.pw).add_group(grp_title.getText(),this.ids);
+     dispose();
     }//GEN-LAST:event_confirmActionPerformed
 
     private void grp_titleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_grp_titleActionPerformed

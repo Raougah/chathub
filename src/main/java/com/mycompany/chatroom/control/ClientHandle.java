@@ -76,6 +76,17 @@ public class ClientHandle {
         pw.println("get_messages");
         pw.println(id_group);
     }
+    public String add_group(String Title, String ids){
+         try {
+            pw.println("add_groupes");
+            pw.println(Title);
+            pw.println(ids);
+            return bf.readLine();
+        } catch (IOException ex) {
+            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        return "-1";
+    }
     public String listen(){
         try {
             String request = bf.readLine();
