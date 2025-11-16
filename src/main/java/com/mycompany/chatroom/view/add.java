@@ -49,7 +49,6 @@ public class add extends javax.swing.JFrame {
      
      String[] parts = userss.split("[,;]\\s*");
         for (int i = 0; i < userss.length() ; i++) {
-            userButtons[i] = new JRadioButton(parts[i]);
                 users.addElement(new String(parts[i]));
             // TODO add your handling code here:
         }
@@ -76,7 +75,7 @@ public class add extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jToggleButton1 = new javax.swing.JToggleButton();
+        confirm = new javax.swing.JToggleButton();
         cancel = new javax.swing.JButton();
         grp_title = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
@@ -86,10 +85,10 @@ public class add extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jToggleButton1.setText("confirm");
-        jToggleButton1.addActionListener(new java.awt.event.ActionListener() {
+        confirm.setText("confirm");
+        confirm.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jToggleButton1ActionPerformed(evt);
+                confirmActionPerformed(evt);
             }
         });
 
@@ -119,7 +118,7 @@ public class add extends javax.swing.JFrame {
                 .addContainerGap(138, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jToggleButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(confirm, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(cancel, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -147,16 +146,16 @@ public class add extends javax.swing.JFrame {
                 .addGap(29, 29, 29)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cancel)
-                    .addComponent(jToggleButton1))
+                    .addComponent(confirm))
                 .addContainerGap(59, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
-  
-    }//GEN-LAST:event_jToggleButton1ActionPerformed
+    private void confirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmActionPerformed
+        user
+    }//GEN-LAST:event_confirmActionPerformed
 
     private void grp_titleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_grp_titleActionPerformed
         // TODO add your handling code here:
@@ -168,11 +167,11 @@ public class add extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cancel;
+    private javax.swing.JToggleButton confirm;
     private javax.swing.JTextField grp_title;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JTextField users_added;
     // End of variables declaration//GEN-END:variables
 }
