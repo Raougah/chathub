@@ -6,6 +6,7 @@ package com.mycompany.chatroom.view;
 
 import com.mycompany.chatroom.control.ClientHandle;
 import com.mycompany.chatroom.models.Group;
+import java.awt.Rectangle;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
 import javax.swing.BorderFactory;
@@ -28,8 +29,7 @@ public class add extends javax.swing.JFrame {
     private BufferedReader bf;
     private PrintWriter pw;
     private String id_user;
-    private JRadioButton[] userButtons;
-    private ButtonGroup buttonGroup;
+    private String ids;
     private JLabel selectedLabel;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(add.class.getName());
    
@@ -40,7 +40,7 @@ public class add extends javax.swing.JFrame {
        this.bf=bf;
        this.id_user=id;
        System.out.println(userss);
-       
+       ids="";
         String title= grp_title.getText();
         JPanel listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
@@ -48,8 +48,10 @@ public class add extends javax.swing.JFrame {
      DefaultListModel<String> users = new DefaultListModel<>();
      
      String[] parts = userss.split("[,;]\\s*");
-        for (int i = 0; i < userss.length() ; i++) {
-                users.addElement(new String(parts[i]));
+     
+        for (String part:parts) {
+                users.addElement(new String(part));
+
             // TODO add your handling code here:
         }
     JList<String> userList = new JList<>(users);
@@ -58,6 +60,25 @@ public class add extends javax.swing.JFrame {
         
         
         jScrollPane1.setViewportView(userList);
+          userList.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                String useras= users_added.getText();
+                if (evt.getClickCount() == 1) {
+                    if(useras.indexOf(userList.getSelectedValue())!=-1){
+                    int ind= useras.indexOf(userList.getSelectedValue());
+                    useras =useras.replace(","+userList.getSelectedValue(),"");
+                    users_added.setText(useras);
+                    ids=ids.replace(","+userList.getSelectedIndex(),"");
+                    System.out.println(ids);
+                    }else{
+                    users_added.setText(users_added.getText()+","+userList.getSelectedValue());
+                    ids+=","+userList.getSelectedIndex();
+                    System.out.println(ids);
+                }
+                }
+            }
+        });
     }
     /**
      * Creates new form add
@@ -154,7 +175,7 @@ public class add extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void confirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmActionPerformed
-        user
+        
     }//GEN-LAST:event_confirmActionPerformed
 
     private void grp_titleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_grp_titleActionPerformed
