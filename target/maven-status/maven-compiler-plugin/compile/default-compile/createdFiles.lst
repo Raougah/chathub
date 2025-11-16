@@ -1,4 +1,5 @@
 com/mycompany/chatroom/view/homeScreen$2.class
+com/mycompany/chatroom/models/Message.class
 com/mycompany/chatroom/control/ClientHandle.class
 server/Server.class
 com/mycompany/chatroom/models/Group.class

@@ -59,7 +59,7 @@ public class ClientHandle {
         }
         return "-1";
     }
-    public String change_groupe(String id_user){
+public String change_groupe(String id_user){
         try {
             pw.println("get_groupes");
             pw.println(id_user);
@@ -71,7 +71,7 @@ public class ClientHandle {
     }
     public void get_users(){
         pw.println("get_users");
-                    
+
     }
  
     public String listen(){
@@ -89,8 +89,7 @@ public class ClientHandle {
         return "-1";
     }
     public String listen_groupe(){
-        try {
-            
+        try { 
             String new_groupe = bf.readLine();
             return new_groupe;
         } catch (IOException ex) {
@@ -105,5 +104,5 @@ public class ClientHandle {
         } catch (IOException ex) {
             System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }return "-1";
-}  
+}
 }

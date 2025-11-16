@@ -42,7 +42,7 @@ public class Server extends Thread {
 	PrintWriter pw = new PrintWriter(Soc.getOutputStream(), true);
         ServerHandle handle = new ServerHandle();
         while(true){
-           String request=bf.readLine();
+        String request=bf.readLine();
         
             switch (request) {
                 case "login" ->                     {
