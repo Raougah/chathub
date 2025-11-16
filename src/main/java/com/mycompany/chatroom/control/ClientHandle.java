@@ -59,7 +59,7 @@ public class ClientHandle {
         }
         return "-1";
     }
-    public String change_groupe(String id_user){
+   public String change_groupe(String id_user){
         try {
             pw.println("get_groupes");
             pw.println(id_user);
@@ -69,27 +69,40 @@ public class ClientHandle {
         }
         return "-1";
     }
+    public void get_users(){
+        pw.println("get_users");
 
-    public String get_users() {
-        try {
-            System.out.println("hahaha");
-            pw.println("get_users");
-            return bf.readLine();
-        } catch (IOException ex) {
-            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }return null;
-}
-    public String listen_groupe(){
+    }
+ 
+    public String listen(){
         try {
             String request = bf.readLine();
-            String new_groupe = bf.readLine();
             if (request.equals("listen_groupe")){
-                return new_groupe;
+                return "listen_group:"+listen_groupe();
             }
-            return "no_new_groupe";
+            if (request.equals("listen_users")){
+                return "listen_users:"+listen_users();
+            }
         } catch (IOException ex) {
             System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         return "-1";
     }
+    public String listen_groupe(){
+        try { 
+            String new_groupe = bf.readLine();
+            return new_groupe;
+        } catch (IOException ex) {
+            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        return "-1";
+    }
+        public String listen_users() {
+        try {
+
+            return bf.readLine();
+        } catch (IOException ex) {
+            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }return "-1";
+}
 }

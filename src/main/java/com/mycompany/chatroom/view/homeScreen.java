@@ -102,12 +102,18 @@ public class homeScreen extends javax.swing.JFrame {
         jScrollPane1.setViewportView(groupList);
         new Thread(() -> {
             while (true){
-                String group = new ClientHandle(this.bf,this.pw).listen_groupe();
-                if (!group.equals("no_new_groupe")){
-                    String[] samaka = group.split(":", 2);
+                String[] answer = new ClientHandle(this.bf,this.pw).listen().split(":", 2);
+
+                if (answer[0].equals("listen_group")){
+                    String[] idg = answer[1].split(":", 2);
                     SwingUtilities.invokeLater(() -> {
                         DefaultListModel<Group> list = (DefaultListModel<Group>) groupList.getModel();
-                        list.addElement(new Group(samaka[0],samaka[1]));
+                        list.addElement(new Group(idg[0],idg[1]));
+                    });
+                }
+                if (answer[0].equals("listen_users")){
+                    SwingUtilities.invokeLater(() -> {
+                        new add(this.bf,this.pw,this.id_user,answer[1]).setVisible(true); 
                     });
                 } 
             }
@@ -187,7 +193,7 @@ public class homeScreen extends javax.swing.JFrame {
     }//GEN-LAST:event_sendActionPerformed
 
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed
-     new add(this.bf,this.pw,this.id_user).setVisible(true);           // TODO add your handling code here:
+               new ClientHandle(this.bf,this.pw).get_users();
     }//GEN-LAST:event_addActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
