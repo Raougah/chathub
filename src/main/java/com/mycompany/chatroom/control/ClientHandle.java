@@ -71,9 +71,11 @@ public class ClientHandle {
     }
     public void get_users(){
         pw.println("get_users");
-
     }
- 
+    public void get_messages(String id_group){
+        pw.println("get_messages");
+        pw.println(id_group);
+    }
     public String listen(){
         try {
             String request = bf.readLine();
@@ -82,6 +84,9 @@ public class ClientHandle {
             }
             if (request.equals("listen_users")){
                 return "listen_users:"+listen_users();
+            }
+            if (request.equals("listen_messages")){
+                return "listen_messages:"+listen_messages();
             }
         } catch (IOException ex) {
             System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
@@ -98,6 +103,14 @@ public class ClientHandle {
         return "-1";
     }
         public String listen_users() {
+        try {
+
+            return bf.readLine();
+        } catch (IOException ex) {
+            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }return "-1";
+}
+        public String listen_messages() {
         try {
 
             return bf.readLine();

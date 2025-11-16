@@ -76,9 +76,21 @@ public class Server extends Thread {
                         String text = handle.get_users();
                         pw.println("listen_users");  
                         pw.println(text);
+                    }
+                case "get_messages" ->                     {
+                        String id_groupe = bf.readLine();
+                        String text = handle.get_messages(id_groupe);
+                        pw.println("listen_messages");  
+                        pw.println(text);
                         System.out.println(text);
                     }
-                
+                 case "add_group" ->                     {
+                        String id_groupe = bf.readLine();
+                        String text = handle.get_messages(id_groupe);
+                        pw.println("listen_messages");  
+                        pw.println(text);
+                        System.out.println(text);
+                    }
                 default -> pw.println("-1");
             }
         }

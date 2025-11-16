@@ -14,9 +14,11 @@ import java.awt.Rectangle;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
+import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.ListSelectionModel;
@@ -34,7 +36,8 @@ public class homeScreen extends javax.swing.JFrame {
     private BufferedReader bf;
     private PrintWriter pw;
     private JList<Group> groupList;
-    private JList<Message> messageList;
+    private JPanel messagePanel;
+    private JPanel groupePanel;
     
     /**
      * Creates new form homeScreen
@@ -46,9 +49,12 @@ public class homeScreen extends javax.swing.JFrame {
         this.pw = pw;
         this.id_user = id;
         this.id_groupe = "1";
-        JPanel groupePanel = new JPanel();
+        groupePanel = new JPanel();
         groupePanel.setLayout(new BoxLayout(groupePanel, BoxLayout.Y_AXIS));
         groupePanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        messagePanel = new JPanel();
+        messagePanel.setLayout(new BoxLayout(messagePanel, BoxLayout.Y_AXIS));
+        messagePanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         String groupes = new ClientHandle(this.bf,this.pw).get_groupes(this.id_user);
         DefaultListModel<Group> model = new DefaultListModel<>();
         
@@ -93,33 +99,64 @@ public class homeScreen extends javax.swing.JFrame {
                         if (cellBounds != null && cellBounds.contains(evt.getPoint())) {
                             Group clicked = ((DefaultListModel<Group>) groupList.getModel()).getElementAt(idx);
                             id_groupe = clicked.getId();
+                            new ClientHandle(bf,pw).get_messages(id_groupe);
                         }
                     }
                 }
             }
         });
         jScrollPane1.setViewportView(groupList);
+        new ClientHandle(bf,pw).get_messages(id_groupe);
         new Thread(() -> {
             while (true){
                 String[] answer = new ClientHandle(this.bf,this.pw).listen().split(":", 2);
-
-                if (answer[0].equals("listen_group")){
-                    String[] idg = answer[1].split(":", 2);
-                    SwingUtilities.invokeLater(() -> {
-                        DefaultListModel<Group> list = (DefaultListModel<Group>) groupList.getModel();
-                        list.addElement(new Group(idg[0],idg[1]));
-                    });
-                }
-                if (answer[0].equals("listen_users")){
-                    SwingUtilities.invokeLater(() -> {
-                        new add(this.bf,this.pw,this.id_user,answer[1]).setVisible(true); 
-                    });
-                } 
+                new Thread(() -> {
+                    if (answer[0].equals("listen_group")){
+                        String[] idg = answer[1].split(":", 2);
+                        SwingUtilities.invokeLater(() -> {
+                            DefaultListModel<Group> list = (DefaultListModel<Group>) groupList.getModel();
+                            list.addElement(new Group(idg[0],idg[1]));
+                            });
+                        }
+                    if (answer[0].equals("listen_users")){
+                        SwingUtilities.invokeLater(() -> {
+                            new add(this.bf,this.pw,this.id_user,answer[1]).setVisible(true); 
+                            });
+                        }
+                    if (answer[0].equals("listen_messages")){
+                        SwingUtilities.invokeLater(() -> {
+                            initMessages(answer[1]);
+                            });
+                        }
+                }).start();
+                 
             }
                 
             }).start();
     }
-
+    public void initMessages(String answer){
+        String[] messages = answer.split(":");
+        messagePanel.removeAll();
+        for(String message:messages){
+            String[] parts = message.split(",");
+            if (parts[0].equals(id_user)){
+                JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                label.setAlignmentX(Component.RIGHT_ALIGNMENT);
+                label.setBackground(Color.BLUE);
+                label.setOpaque(true);
+                messagePanel.add(label);
+                messagePanel.add(Box.createVerticalStrut(5));
+            }else{
+                JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                label.setBackground(Color.RED);
+                label.setOpaque(true);
+                messagePanel.add(label);
+                messagePanel.add(Box.createVerticalStrut(5));
+            }
+        }
+        jScrollPane2.setViewportView(messagePanel);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

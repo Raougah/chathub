@@ -129,4 +129,28 @@ public class ServerHandle {
         }
 
     }
+    public String get_messages(String id_groupe){
+        try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
+            // create a Statement
+            try (Statement stmt = conn.createStatement()) {
+                try (ResultSet rs = stmt.executeQuery("SELECT m.content,m.id_user, u.username FROM message AS m JOIN users AS u ON m.id_user = u.id_user WHERE m.id_groupe = '"+id_groupe+"' ORDER BY m.send_time ASC" )) {
+                    String res = "";
+                    while (rs.next()) {
+                        res+=rs.getString("id_user")+","+rs.getString("username")+","+rs.getString("content")+":";
+                }
+                    return res;
+                } catch (SQLException ex) {
+                    System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                    return "-1";
+                }
+            } catch (SQLException ex) {
+                System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                return "-1";
+            }
+        } catch (SQLException ex) {
+            System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return "-1";
+        }
+
+    }
 }
