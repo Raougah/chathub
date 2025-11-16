@@ -10,16 +10,18 @@ import java.io.Serializable;
  *
  * @author abdou
  */
-public class User implements Serializable {
-    private int id;
+public class User {
+    private String id;
     private String username;
-    private String password;
-
-    public int getId() {
+    public User (String id , String username ){
+       this.id=id;
+       this.username=username;
+    }
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -31,12 +33,4 @@ public class User implements Serializable {
         this.username = username;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-    
 }

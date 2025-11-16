@@ -54,6 +54,13 @@ public class Server extends Thread {
                         String text = new get_groupes().get_groupes(id);
                         pw.println(text);
                     }
+                case "get_users" ->                     {
+                    
+                        String text = new get_users().get_users();
+                        pw.println(text);
+                        System.out.println(text);
+                    }
+                
                 default -> pw.println("-1");
             }
         }

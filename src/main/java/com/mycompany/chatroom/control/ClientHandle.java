@@ -62,4 +62,16 @@ public class ClientHandle {
         }
         return "-1";
     }
+
+    public String get_users() {
+        try {
+            System.out.println("hahaha");
+            pw.println("get_users");
+            return bf.readLine();
+        } catch (IOException ex) {
+            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        return "-1";
+    }
+    
 }
