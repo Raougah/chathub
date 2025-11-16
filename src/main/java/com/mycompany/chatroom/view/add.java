@@ -36,9 +36,9 @@ public class add extends javax.swing.JFrame {
        this.id_user=id;
          String title= grp_title.getText();
      String userss = new ClientHandle(this.bf,this.pw).get_users();
-     System.out.print(userss);
-     jPanel1.setLayout(new BoxLayout(jPanel1, BoxLayout.Y_AXIS));
-     jPanel1.setBorder(BorderFactory.createTitledBorder("Available Users"));
+ JPanel listPanel = new JPanel();
+        listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
+        listPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
      
      buttonGroup = new ButtonGroup();
      userButtons = new JRadioButton[userss.length()];
@@ -47,11 +47,11 @@ public class add extends javax.swing.JFrame {
         for (int i = 0; i < userss.length() ; i++) {
             userButtons[i] = new JRadioButton(parts[i]);
                 buttonGroup.add(userButtons[i]);
-                jPanel1.add(userButtons[i]);
+                listPanel.add(userButtons[i]);
             // TODO add your handling code here:
         }
-        jPanel1.revalidate();
-    jPanel1.repaint();
+        listPanel.revalidate();
+    listPanel.repaint();
     }
     /**
      * Creates new form add

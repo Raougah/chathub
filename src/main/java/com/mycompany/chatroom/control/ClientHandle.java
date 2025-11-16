@@ -77,7 +77,7 @@ public class ClientHandle {
             return bf.readLine();
         } catch (IOException ex) {
             System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }return "-1";
+        }return null;
 }
     public String listen_groupe(){
         try {
