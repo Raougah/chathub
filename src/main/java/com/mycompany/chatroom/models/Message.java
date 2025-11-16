@@ -9,12 +9,24 @@ package com.mycompany.chatroom.models;
  * @author abdou
  */
 public class Message {
+    private String id;
+    private String username;
     private String content;
     private String date;
 
-    public Message(String content, String date) {
+    public Message(String id, String username, String content, String date) {
+        this.id = id;
+        this.username = username;
         this.content = content;
         this.date = date;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
     }
 
     public String getContent() {
@@ -24,5 +36,7 @@ public class Message {
     public String getDate() {
         return date;
     }
+
+    
     
 }
