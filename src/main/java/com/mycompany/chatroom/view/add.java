@@ -28,7 +28,6 @@ public class add extends javax.swing.JFrame {
     private PrintWriter pw;
     private String id_user;
     private String ids;
-    private JLabel selectedLabel;
     private JList<User> userList;
     
     public add(BufferedReader bf,PrintWriter pw,String id,String userss) {
@@ -37,8 +36,7 @@ public class add extends javax.swing.JFrame {
         this.bf=bf;
         this.id_user=id;
         System.out.println(userss);
-        ids="";
-        String title= grp_title.getText();
+        ids=id+",";
         JPanel listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
         listPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
@@ -48,8 +46,12 @@ public class add extends javax.swing.JFrame {
         if (userss != null && !userss.isBlank()) {
         String[] parts = userss.split(",");
         for (String part:parts) {
+            
             String[] i = part.split(":");
-            users.addElement(new User(i[0],i[1]));
+            if(!i[0].equals(id_user)){
+                users.addElement(new User(i[0],i[1]));
+            }
+            
 
             // TODO add your handling code here:
         }
