@@ -92,13 +92,14 @@ public class homeScreen extends javax.swing.JFrame {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 if (evt.getClickCount() == 1) {
-                    message.setText("");
+                    
                     int idx = groupList.locationToIndex(evt.getPoint());
                     if (idx != -1) {
                         Rectangle cellBounds = groupList.getCellBounds(idx, idx);
                         if (cellBounds != null && cellBounds.contains(evt.getPoint())) {
                             Group clicked = ((DefaultListModel<Group>) groupList.getModel()).getElementAt(idx);
                             id_groupe = clicked.getId();
+                            message.setText("");
                             new ClientHandle(bf,pw).get_messages(id_groupe);
                         }
                     }
@@ -107,58 +108,64 @@ public class homeScreen extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(groupList);
         new ClientHandle(bf,pw).get_messages(id_groupe);
-        new Thread(() -> {
-            while (true){
-                String[] answer = new ClientHandle(this.bf,this.pw).listen().split(":", 2);
-                new Thread(() -> {
-                    if (answer[0].equals("listen_groupe")){
-                        String[] idg = answer[1].split(":", 2);
-                        SwingUtilities.invokeLater(() -> {
-                            DefaultListModel<Group> list = (DefaultListModel<Group>) groupList.getModel();
-                            list.addElement(new Group(idg[0],idg[1]));
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (true) {
+                    String[] answer = new ClientHandle(homeScreen.this.bf, homeScreen.this.pw).listen().split(":", 2);
+                    new Thread(() -> {
+                        if (answer[0].equals("listen_groupe")){
+                            String[] idg = answer[1].split(":", 2);
+                            SwingUtilities.invokeLater(() -> {
+                                DefaultListModel<Group> list = (DefaultListModel<Group>) groupList.getModel();
+                                list.addElement(new Group(idg[0],idg[1]));
+                                jScrollPane1.setViewportView(groupList);
                             });
                         }
-                    if (answer[0].equals("listen_users")){
-                        SwingUtilities.invokeLater(() -> {
-                            new add(this.bf,this.pw,this.id_user,answer[1]).setVisible(true); 
+                        if (answer[0].equals("listen_users")) {
+                            SwingUtilities.invokeLater(() -> {
+                                new add(homeScreen.this.bf, homeScreen.this.pw, homeScreen.this.id_user, answer[1]).setVisible(true); 
                             });
                         }
-                    if (answer[0].equals("listen_messages")){
-                        SwingUtilities.invokeLater(() -> {
-                            initMessages(answer[1]);
+                        if (answer[0].equals("listen_messages")){
+                            SwingUtilities.invokeLater(() -> {
+                                initMessages(answer[1]);
                             });
                         }
-                    if (answer[0].equals("listen_message")){
-                        SwingUtilities.invokeLater(() -> {
-                            String[] parts = answer[1].split(",");
-                            if (parts[0].equals(id_user)){
-                                JLabel label = new JLabel(parts[1]+":"+parts[2]);
-                                label.setAlignmentX(Component.RIGHT_ALIGNMENT);
-                                label.setBackground(Color.BLUE);
-                                label.setOpaque(true);
-                                messagePanel.add(label);
-                                messagePanel.add(Box.createVerticalStrut(5));
-                            }else{
-                                JLabel label = new JLabel(parts[1]+":"+parts[2]);
-                                label.setAlignmentX(Component.LEFT_ALIGNMENT);
-                                label.setBackground(Color.RED);
-                                label.setOpaque(true);
-                                messagePanel.add(label);
-                                messagePanel.add(Box.createVerticalStrut(5));
+                        if (answer[0].equals("listen_message")){
+                            SwingUtilities.invokeLater(() -> {
+                                String[] parts = answer[1].split(",");
+                                if(parts[0].equals(id_groupe)){
+                                    if (parts[1].equals(id_user)){
+                                        JLabel label = new JLabel(parts[2]+":"+parts[3]);
+                                        label.setAlignmentX(Component.RIGHT_ALIGNMENT);
+                                        label.setBackground(Color.BLUE);
+                                        label.setOpaque(true);
+                                        messagePanel.add(label);
+                                        messagePanel.add(Box.createVerticalStrut(5));
+                                    }else{
+                                        JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                                        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                                        label.setBackground(Color.RED);
+                                        label.setOpaque(true);
+                                        messagePanel.add(label);
+                                        messagePanel.add(Box.createVerticalStrut(5));
+                                    }
+                                    jScrollPane2.setViewportView(messagePanel);
                                 }
-                            jScrollPane2.setViewportView(messagePanel);
+
                             });
                         }
-                }).start();
-                 
+                    }).start();
+                }
             }
-                
-            }).start();
+        }).start();
     }
     public void initMessages(String answer){
         String[] messages = answer.split(":");
         messagePanel.removeAll();
-        for(String message:messages){
+        if (!answer.isBlank()){
+            for(String message:messages){
             String[] parts = message.split(",");
             if (parts[0].equals(id_user)){
                 JLabel label = new JLabel(parts[1]+":"+parts[2]);
@@ -175,6 +182,7 @@ public class homeScreen extends javax.swing.JFrame {
                 messagePanel.add(label);
                 messagePanel.add(Box.createVerticalStrut(5));
             }
+        }
         }
         jScrollPane2.setViewportView(messagePanel);
     }
@@ -196,7 +204,7 @@ public class homeScreen extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setSize(new java.awt.Dimension(900, 602));
 
-        send.setText("jButton1");
+        send.setText("send");
         send.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 sendActionPerformed(evt);

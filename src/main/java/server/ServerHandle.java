@@ -69,7 +69,8 @@ public class ServerHandle {
         try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
             // create a Statement
             try (Statement stmt = conn.createStatement()) {
-                try (ResultSet rs = stmt.executeQuery("INSERT INTO users (username, password) VALUES ('"+username+"','"+password+"')")) {
+                try {
+                    stmt.executeUpdate("INSERT INTO users (username, password) VALUES ('"+username+"','"+password+"')");
                     return "0";
                 } catch (SQLException ex) {
                     System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
@@ -89,7 +90,8 @@ public class ServerHandle {
         try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
             // create a Statement
             try (Statement stmt = conn.createStatement()) {
-                try (ResultSet rs = stmt.executeQuery("INSERT INTO message(id_groupe, id_user,content) VALUES ('"+id_groupe+"','"+id_user+"','"+message+"')")) {
+                try {
+                    stmt.executeUpdate("INSERT INTO message(id_groupe, id_user,content) VALUES ('"+id_groupe+"','"+id_user+"','"+message+"')");
                 } catch (SQLException ex) {
                     System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                     return "-1";
@@ -125,10 +127,11 @@ public class ServerHandle {
         try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
             // create a Statement
             try (Statement stmt = conn.createStatement()) {
-                try (ResultSet rs = stmt.executeQuery("SELECT username FROM users" )) {
+                try (ResultSet rs = stmt.executeQuery("SELECT id_user ,username FROM users" )) {
                     String res = "";
                     while (rs.next()) {
-                        res+=","+rs.getString("username");
+                       
+                        res+=rs.getString("id_user")+":"+rs.getString("username")+",";
                 }
                     return res;
                 } catch (SQLException ex) {
@@ -197,11 +200,11 @@ public class ServerHandle {
         try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
             // create a Statement
             try (Statement stmt = conn.createStatement()) {
-                try (ResultSet rs = stmt.executeQuery("INSERT INTO groupes(title) VALUES ('"+Title+"')" )) {
-                    System.out.print(ids);
-                     try (ResultSet rsa = stmt.executeQuery("INSERT INTO member(id_user,id_groupe) VALUES ('"+ids+"', select id_groupe FROM groupes WHERE titre= '"+Title+"')" )){
-                         System.out.print(ids);
-                     }
+                try  {
+                    stmt.executeUpdate("INSERT INTO groupes(title) VALUES ('"+Title+"')",Statement.RETURN_GENERATED_KEYS );
+                    ResultSet rs = stmt.getGeneratedKeys();
+                    rs.next();
+                    return rs.getString(1);
                 } catch (SQLException ex) {
                     System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                     return "-1";
@@ -214,7 +217,28 @@ public class ServerHandle {
             System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             return "-1";
         }
-        return null;
 
-     }}  
+     }
+     public String add_member(String id_groupe ,String id_user){
+        try (Connection conn = DriverManager.getConnection(System.getenv("chathubBaseUrl"), "root", null)) {
+            // create a Statement
+            try (Statement stmt = conn.createStatement()) {
+                try  {
+                    stmt.executeUpdate("INSERT INTO membre(id_groupe,id_user) VALUES ('"+id_groupe+"','"+id_user+"')");
+                    return "0";
+                } catch (SQLException ex) {
+                    System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                    return "-1";
+                }
+            } catch (SQLException ex) {
+                System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                return "-1";
+            }
+        } catch (SQLException ex) {
+            System.getLogger(ServerHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return "-1";
+        }
+
+     }
+}  
 

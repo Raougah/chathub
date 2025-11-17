@@ -5,21 +5,19 @@
 package com.mycompany.chatroom.view;
 
 import com.mycompany.chatroom.control.ClientHandle;
-import com.mycompany.chatroom.models.Group;
-import java.awt.Rectangle;
+import com.mycompany.chatroom.models.User;
+import java.awt.Color;
+import java.awt.Component;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
-import javax.swing.ButtonGroup;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
 import javax.swing.ListSelectionModel;
-import javax.swing.SwingUtilities;
 
 /**
  *
@@ -31,60 +29,72 @@ public class add extends javax.swing.JFrame {
     private String id_user;
     private String ids;
     private JLabel selectedLabel;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(add.class.getName());
-   
+    private JList<User> userList;
     
     public add(BufferedReader bf,PrintWriter pw,String id,String userss) {
         initComponents();
-       this.pw=pw;
-       this.bf=bf;
-       this.id_user=id;
-       System.out.println(userss);
-       ids="";
+        this.pw=pw;
+        this.bf=bf;
+        this.id_user=id;
+        System.out.println(userss);
+        ids="";
         String title= grp_title.getText();
         JPanel listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
         listPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-     DefaultListModel<String> users = new DefaultListModel<>();
+        DefaultListModel<User> users = new DefaultListModel<>();
      
-     String[] parts = userss.split("[,;]\\s*");
      
+        if (userss != null && !userss.isBlank()) {
+        String[] parts = userss.split(",");
         for (String part:parts) {
-                users.addElement(new String(part));
+            String[] i = part.split(":");
+            users.addElement(new User(i[0],i[1]));
 
             // TODO add your handling code here:
         }
-    JList<String> userList = new JList<>(users);
+        }
+        userList = new JList<>(users);
         userList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         userList.setFixedCellHeight(36);
-        
+        userList.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value,
+                                                          int index, boolean isSelected,
+                                                          boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof User) {
+                    User u = (User) value;
+                    setText(u.getUsername());
+                }
+                return this;
+            }
+        });
         
         jScrollPane1.setViewportView(userList);
-          userList.addMouseListener(new java.awt.event.MouseAdapter() {
+        userList.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 String useras= users_added.getText();
                 if (evt.getClickCount() == 1) {
-                    if(useras.indexOf(userList.getSelectedValue())!=-1){
-                    int ind= useras.indexOf(userList.getSelectedValue());
-                    useras =useras.replace(","+userList.getSelectedValue(),"");
+                    int idx = userList.locationToIndex(evt.getPoint());
+                    if (idx != -1) {
+                    User clicked =((DefaultListModel<User>) userList.getModel()).getElementAt(idx);
+                    if(useras.contains((clicked.getUsername()))){
+                    useras =useras.replace(clicked.getUsername()+",","");
                     users_added.setText(useras);
-                    ids=ids.replace(","+userList.getSelectedIndex(),"");
+                    ids=ids.replace(clicked.getId()+",","");
                     System.out.println(ids);
                     }else{
-                    users_added.setText(users_added.getText()+","+userList.getSelectedValue());
-                    ids+=","+userList.getSelectedIndex();
+                    users_added.setText(useras+clicked.getUsername()+",");
+                    ids+=clicked.getId()+",";
                     System.out.println(ids);
                 }
+                    }
+                    
                 }
             }
         });
-    }
-    /**
-     * Creates new form add
-     */
-    public add() {
-        initComponents();
     }
 
     /**
@@ -175,7 +185,7 @@ public class add extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void confirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmActionPerformed
-     String groupe = new ClientHandle(this.bf,this.pw).add_group(grp_title.getText(),this.ids);
+     new ClientHandle(this.bf,this.pw).add_group(grp_title.getText(),this.ids);
      dispose();
     }//GEN-LAST:event_confirmActionPerformed
 

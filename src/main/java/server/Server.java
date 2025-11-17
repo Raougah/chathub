@@ -54,7 +54,7 @@ public class Server extends Thread {
         ServerHandle handle = new ServerHandle();
         while(true){
         String request=bf.readLine();
-        
+        if (request== null) continue;
             switch (request) {
                 case "login" ->                     {
                         String username = bf.readLine();
@@ -77,7 +77,7 @@ public class Server extends Thread {
                         String message = bf.readLine();
                         String username = handle.send_message(id_user, message,id_groupe);
                         String members = handle.get_groupe_members(id_groupe);
-                        update_messages(id_user+","+username+","+message,members.split(","));
+                        update_messages(id_groupe+","+id_user+","+username+","+message,members.split(","));
                     }
                 case "get_groupes" ->                     {
                         String id = bf.readLine();
@@ -95,15 +95,16 @@ public class Server extends Thread {
                         String text = handle.get_messages(id_groupe);
                         pw.println("listen_messages");  
                         pw.println(text);
-                        System.out.println(text);
                     }
                  case "add_group" ->                     {
                         String Title = bf.readLine();
                         String ids = bf.readLine();
-                        String text = handle.add_group(Title ,ids);
-                        pw.println("listen_groups");  
-                        pw.println(text);
-                        System.out.println(text);
+                        String id_groupe = handle.add_group(Title ,ids);
+                        String[] members = ids.split(",");
+                        for(String member:members){
+                            handle.add_member(id_groupe ,member);
+                        }
+                        update_groupes(id_groupe+":"+Title,members);
                     }
                 default -> pw.println("-1");
             }

@@ -59,16 +59,6 @@ public class ClientHandle {
         }
         return "-1";
     }
-   public String change_groupe(String id_user){
-        try {
-            pw.println("get_groupes");
-            pw.println(id_user);
-            return bf.readLine();
-        } catch (IOException ex) {
-            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
-        return "-1";
-    }
     public void get_users(){
         pw.println("get_users");
     }
@@ -76,16 +66,10 @@ public class ClientHandle {
         pw.println("get_messages");
         pw.println(id_group);
     }
-    public String add_group(String Title, String ids){
-         try {
-            pw.println("add_groupes");
-            pw.println(Title);
-            pw.println(ids);
-            return bf.readLine();
-        } catch (IOException ex) {
-            System.getLogger(ClientHandle.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
-        return "-1";
+    public void add_group(String Title, String ids){
+        pw.println("add_group");
+        pw.println(Title);
+        pw.println(ids);
     }
     public String listen(){
         try {
