@@ -1,2 +1,4 @@
-com/mycompany/chatroom/view/homeScreen$5.class
-com/mycompany/chatroom/view/add$5.class
+com\mycompany\chatroom\view\add$5.class
+com\mycompany\chatroom\view\login$4.class
+com\mycompany\chatroom\view\register$4.class
+com\mycompany\chatroom\view\homeScreen$5.class
