@@ -145,7 +145,7 @@ public class homeScreen extends javax.swing.JFrame {
                                         messagePanel.add(label);
                                         messagePanel.add(Box.createVerticalStrut(5));
                                     }else{
-                                        JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                                        JLabel label = new JLabel(parts[2]+":"+parts[3]);
                                         label.setAlignmentX(Component.LEFT_ALIGNMENT);
                                         label.setBackground(Color.BLACK);
                                         label.setOpaque(true);
