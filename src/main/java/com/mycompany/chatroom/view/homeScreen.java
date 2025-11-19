@@ -8,9 +8,13 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import com.mycompany.chatroom.control.ClientHandle;
 import com.mycompany.chatroom.models.Group;
 import com.mycompany.chatroom.models.Message;
+import com.mycompany.chatroom.models.User;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Rectangle;
+import java.awt.Toolkit;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
 import javax.swing.BorderFactory;
@@ -46,6 +50,15 @@ public class homeScreen extends javax.swing.JFrame {
      */
     public homeScreen(BufferedReader bf,PrintWriter pw,String id) {
         initComponents();
+        Dimension screenSize,frameSize;
+    int x,y;
+    screenSize=Toolkit.getDefaultToolkit().getScreenSize();
+    frameSize=getSize();
+    x=(screenSize.width-frameSize.width)/2;
+    y=(screenSize.height-frameSize.height)/2;
+    setLocation(x, y);
+
+   
         FlatDarkLaf.setup();
         this.bf = bf;
         this.pw = pw;
@@ -60,6 +73,17 @@ public class homeScreen extends javax.swing.JFrame {
         String groupes = new ClientHandle(this.bf,this.pw).get_groupes(this.id_user);
         DefaultListModel<Group> model = new DefaultListModel<>();
         
+       imoji_list.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                
+                if (evt.getClickCount() == 1) {
+                     String selected = imoji_list.getSelectedValue();
+        if (selected != null) {
+            message.setText(message.getText() + selected);
+        }
+                }}
+        });
         if (groupes != null && !groupes.isBlank()) {
             String[] parts = groupes.split(",");
             for (String p : parts) {
@@ -135,37 +159,54 @@ public class homeScreen extends javax.swing.JFrame {
                                 initMessages(answer[1]);
                             });
                         }
-                        if (answer[0].equals("listen_message")){
-                            SwingUtilities.invokeLater(() -> {
-                                String[] parts = answer[1].split(",");
-                                if(parts[0].equals(id_groupe)){
-                                    if (parts[1].equals(id_user)){
-                                        JLabel label = new JLabel(parts[2]+":"+parts[3]);
-                                        //label.setAlignmentX(Component.RIGHT_ALIGNMENT);
-                                        label.setHorizontalAlignment(SwingConstants.RIGHT);
-                                        label.setBackground(Color.GRAY);
-                                        label.setOpaque(true);
-                                        messagePanel.add(label);
-                                        messagePanel.add(Box.createVerticalStrut(5));
-                                    }else{
-                                        JLabel label = new JLabel(parts[1]+":"+parts[2]);
-                                        //label.setAlignmentX(Component.LEFT_ALIGNMENT);
-                                        label.setHorizontalAlignment(SwingConstants.LEFT);
-                                        label.setBackground(Color.BLACK);
-                                        label.setOpaque(true);
-                                        messagePanel.add(label);
-                                        messagePanel.add(Box.createVerticalStrut(5));
-                                    }
-                                    jScrollPane2.setViewportView(messagePanel);
-                                }
-
-                            });
-                        }
+                     if(answer[0].equals("listen_message")) {
+    SwingUtilities.invokeLater(() -> {
+        String[] parts = answer[1].split(",");
+        if(parts[0].equals(id_groupe)) {
+            if(parts[1].equals(id_user)) {
+                JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+                rightPanel.setBackground(Color.DARK_GRAY);
+                rightPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
+                
+                JLabel label = new JLabel(parts[3] + ":" + parts[2]);
+                label.setAlignmentX(Component.RIGHT_ALIGNMENT);
+                label.setBackground(Color.GRAY);
+                label.setForeground(Color.WHITE);
+                label.setOpaque(true);
+                label.setBorder(new EmptyBorder(5, 10, 5, 10));
+                
+                rightPanel.add(label);
+                messagePanel.add(rightPanel);
+                messagePanel.add(Box.createVerticalStrut(5));
+            } else { 
+                JPanel leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+                leftPanel.setBackground(Color.DARK_GRAY);
+                leftPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
+    
+                JLabel label = new JLabel(parts[3] + ":" + parts[2]);
+                label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                label.setBackground(Color.BLACK);
+                label.setForeground(Color.WHITE);
+                label.setOpaque(true);
+                label.setBorder(new EmptyBorder(5, 10, 5, 10));
+        
+                leftPanel.add(label);
+                messagePanel.add(leftPanel);
+                messagePanel.add(Box.createVerticalStrut(5));
+            }
+        }
+        jScrollPane2.setViewportView(messagePanel);
+    });
+}
                     }).start();
                 }
             }
         }).start();
     }
+    
+    
+    
+     
     public void initMessages(String answer){
         String[] messages = answer.split(":");
         messagePanel.removeAll();
@@ -173,18 +214,34 @@ public class homeScreen extends javax.swing.JFrame {
             for(String message:messages){
             String[] parts = message.split(",");
             if (parts[0].equals(id_user)){
-                JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+                rightPanel.setBackground(Color.DARK_GRAY);
+                rightPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
+  
+                JLabel label = new JLabel(parts[2] + ":" + parts[1]);
                 label.setAlignmentX(Component.RIGHT_ALIGNMENT);
                 label.setBackground(Color.GRAY);
+                label.setForeground(Color.WHITE);
                 label.setOpaque(true);
-                messagePanel.add(label);
+                label.setBorder(new EmptyBorder(5, 10, 5, 10));
+       
+                rightPanel.add(label);
+                messagePanel.add(rightPanel);
                 messagePanel.add(Box.createVerticalStrut(5));
             }else{
-                JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                JPanel leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+                leftPanel.setBackground(Color.DARK_GRAY);
+                leftPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
+                
+                JLabel label = new JLabel(parts[1] + ":" + parts[2]);
                 label.setAlignmentX(Component.LEFT_ALIGNMENT);
                 label.setBackground(Color.BLACK);
+                label.setForeground(Color.WHITE);
                 label.setOpaque(true);
-                messagePanel.add(label);
+                label.setBorder(new EmptyBorder(5, 10, 5, 10));
+            
+                leftPanel.add(label);
+                messagePanel.add(leftPanel);
                 messagePanel.add(Box.createVerticalStrut(5));
             }
         }
@@ -207,6 +264,8 @@ public class homeScreen extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         send = new javax.swing.JButton();
         message = new javax.swing.JTextField();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        imoji_list = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setSize(new java.awt.Dimension(900, 602));
@@ -248,25 +307,38 @@ public class homeScreen extends javax.swing.JFrame {
             }
         });
 
+        imoji_list.setBackground(new java.awt.Color(51, 51, 51));
+        imoji_list.setForeground(new java.awt.Color(255, 255, 255));
+        imoji_list.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "😍", "​😒", "​😉", "​😂", "​🤣", "​😅", "​💪", "​🙏​", "🎉​", "🔥", "​✔️", "​❌", "​🙄", "​👋", "​👏​" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        jScrollPane3.setViewportView(imoji_list);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(41, 41, 41)
-                .addComponent(message, javax.swing.GroupLayout.PREFERRED_SIZE, 433, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 155, Short.MAX_VALUE)
+                .addGap(38, 38, 38)
+                .addComponent(message, javax.swing.GroupLayout.PREFERRED_SIZE, 462, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(37, 37, 37)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(57, 57, 57)
                 .addComponent(send, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(62, 62, 62))
+                .addContainerGap(245, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(31, 31, 31)
+                .addGap(30, 30, 30)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(message, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(send, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(43, Short.MAX_VALUE))
+                    .addComponent(send, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                        .addComponent(message, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -279,31 +351,31 @@ public class homeScreen extends javax.swing.JFrame {
                     .addComponent(jScrollPane1)
                     .addComponent(add, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane2)))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 922, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
                         .addComponent(add)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jScrollPane1)
-                        .addContainerGap())
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 573, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 505, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1092, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -316,12 +388,14 @@ public class homeScreen extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void sendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sendActionPerformed
-            new ClientHandle(this.bf,this.pw).send_message(this.id_user,message.getText(),this.id_groupe);
-            message.setText("");
+          if(!message.getText().isBlank()){  
+        new ClientHandle(this.bf,this.pw).send_message(this.id_user,message.getText(),this.id_groupe);
+            message.setText("");}
     }//GEN-LAST:event_sendActionPerformed
 
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed
                new ClientHandle(this.bf,this.pw).get_users();
+             
     }//GEN-LAST:event_addActionPerformed
 
     private void messageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_messageActionPerformed
@@ -330,10 +404,12 @@ public class homeScreen extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton add;
+    private javax.swing.JList<String> imoji_list;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTextField message;
     private javax.swing.JButton send;
     // End of variables declaration//GEN-END:variables

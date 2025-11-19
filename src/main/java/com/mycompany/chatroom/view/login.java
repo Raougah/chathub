@@ -6,6 +6,8 @@ package com.mycompany.chatroom.view;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.mycompany.chatroom.control.ClientHandle;
+import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -27,6 +29,14 @@ public class login extends javax.swing.JFrame {
     public login() {
         try {
             initComponents();
+            Dimension screenSize,frameSize;
+        int x,y;
+        screenSize=Toolkit.getDefaultToolkit().getScreenSize();
+        frameSize=getSize();
+        x=(screenSize.width-frameSize.width)/2;
+        y=(screenSize.height-frameSize.height)/2;
+        setLocation(x, y);
+        
             warning1.setVisible(false);
             warning2.setVisible(false);
             Socket soc = new Socket("localhost", 5640);

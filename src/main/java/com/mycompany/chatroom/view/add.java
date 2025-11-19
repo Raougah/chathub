@@ -8,6 +8,8 @@ import com.mycompany.chatroom.control.ClientHandle;
 import com.mycompany.chatroom.models.User;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
 import javax.swing.BorderFactory;
@@ -32,6 +34,14 @@ public class add extends javax.swing.JFrame {
     
     public add(BufferedReader bf,PrintWriter pw,String id,String userss) {
         initComponents();
+        Dimension screenSize,frameSize;
+    int x,y;
+    screenSize=Toolkit.getDefaultToolkit().getScreenSize();
+    frameSize=getSize();
+    x=(screenSize.width-frameSize.width)/2;
+    y=(screenSize.height-frameSize.height)/2;
+    setLocation(x, y);
+
         this.pw=pw;
         this.bf=bf;
         this.id_user=id;
@@ -135,6 +145,7 @@ public class add extends javax.swing.JFrame {
 
         jLabel1.setText("group name :");
 
+        users_added.setEditable(false);
         users_added.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 users_addedActionPerformed(evt);
@@ -187,8 +198,9 @@ public class add extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void confirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmActionPerformed
-     new ClientHandle(this.bf,this.pw).add_group(grp_title.getText(),this.ids);
-     dispose();
+        if(!grp_title.getText().isBlank()){
+        new ClientHandle(this.bf,this.pw).add_group(grp_title.getText(),this.ids);
+     dispose();}
     }//GEN-LAST:event_confirmActionPerformed
 
     private void grp_titleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_grp_titleActionPerformed
