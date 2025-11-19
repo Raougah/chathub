@@ -22,7 +22,9 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.border.EmptyBorder;
 
 /**
  *
@@ -139,14 +141,16 @@ public class homeScreen extends javax.swing.JFrame {
                                 if(parts[0].equals(id_groupe)){
                                     if (parts[1].equals(id_user)){
                                         JLabel label = new JLabel(parts[2]+":"+parts[3]);
-                                        label.setAlignmentX(Component.RIGHT_ALIGNMENT);
+                                        //label.setAlignmentX(Component.RIGHT_ALIGNMENT);
+                                        label.setHorizontalAlignment(SwingConstants.RIGHT);
                                         label.setBackground(Color.GRAY);
                                         label.setOpaque(true);
                                         messagePanel.add(label);
                                         messagePanel.add(Box.createVerticalStrut(5));
                                     }else{
                                         JLabel label = new JLabel(parts[1]+":"+parts[2]);
-                                        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                                        //label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                                        label.setHorizontalAlignment(SwingConstants.LEFT);
                                         label.setBackground(Color.BLACK);
                                         label.setOpaque(true);
                                         messagePanel.add(label);
@@ -169,7 +173,7 @@ public class homeScreen extends javax.swing.JFrame {
             for(String message:messages){
             String[] parts = message.split(",");
             if (parts[0].equals(id_user)){
-                JLabel label = new JLabel(parts[1]+":"+parts[2]);
+                JLabel label = new JLabel(parts[3]+":"+parts[2]);
                 label.setAlignmentX(Component.RIGHT_ALIGNMENT);
                 label.setBackground(Color.GRAY);
                 label.setOpaque(true);
@@ -276,8 +280,8 @@ public class homeScreen extends javax.swing.JFrame {
                     .addComponent(add, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane2)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2)))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
