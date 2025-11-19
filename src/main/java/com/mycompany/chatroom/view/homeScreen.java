@@ -173,7 +173,7 @@ public class homeScreen extends javax.swing.JFrame {
             for(String message:messages){
             String[] parts = message.split(",");
             if (parts[0].equals(id_user)){
-                JLabel label = new JLabel(parts[3]+":"+parts[2]);
+                JLabel label = new JLabel(parts[1]+":"+parts[2]);
                 label.setAlignmentX(Component.RIGHT_ALIGNMENT);
                 label.setBackground(Color.GRAY);
                 label.setOpaque(true);
