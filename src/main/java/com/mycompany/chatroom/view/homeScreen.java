@@ -309,11 +309,6 @@ public class homeScreen extends javax.swing.JFrame {
 
         imoji_list.setBackground(new java.awt.Color(51, 51, 51));
         imoji_list.setForeground(new java.awt.Color(255, 255, 255));
-        imoji_list.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "😍", "​😒", "​😉", "​😂", "​🤣", "​😅", "​💪", "​🙏​", "🎉​", "🔥", "​✔️", "​❌", "​🙄", "​👋", "​👏​" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
         jScrollPane3.setViewportView(imoji_list);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
