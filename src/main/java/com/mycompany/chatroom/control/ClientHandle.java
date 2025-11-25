@@ -49,6 +49,15 @@ public class ClientHandle {
         pw.println(message);
 
     }
+    public void multicast_message(String id_user,String message,String id_groupe){
+        String[] parts = id_groupe.split(",");
+        for(String part:parts){
+            pw.println("send_message");
+        pw.println(id_user);
+        pw.println(part);
+        pw.println(message);
+        }
+    }
     public String get_groupes(String id_user){
         try {
             pw.println("get_groupes");
