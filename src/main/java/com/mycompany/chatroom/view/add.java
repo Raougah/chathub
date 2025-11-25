@@ -136,6 +136,11 @@ public class add extends javax.swing.JFrame {
         });
 
         cancel.setText("cancel");
+        cancel.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cancelActionPerformed(evt);
+            }
+        });
 
         grp_title.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -210,6 +215,10 @@ public class add extends javax.swing.JFrame {
     private void users_addedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_users_addedActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_users_addedActionPerformed
+
+    private void cancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelActionPerformed
+        dispose();
+    }//GEN-LAST:event_cancelActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cancel;

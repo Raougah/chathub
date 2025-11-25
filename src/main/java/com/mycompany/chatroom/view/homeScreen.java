@@ -63,7 +63,7 @@ public class homeScreen extends javax.swing.JFrame {
         this.bf = bf;
         this.pw = pw;
         this.id_user = id;
-        this.id_groupe = "1";
+        this.id_groupe = "0";
         groupePanel = new JPanel();
         groupePanel.setLayout(new BoxLayout(groupePanel, BoxLayout.Y_AXIS));
         groupePanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
@@ -85,6 +85,7 @@ public class homeScreen extends javax.swing.JFrame {
                 }}
         });
         if (groupes != null && !groupes.isBlank()) {
+            
             String[] parts = groupes.split(",");
             for (String p : parts) {
                 p = p.trim();
@@ -94,6 +95,7 @@ public class homeScreen extends javax.swing.JFrame {
                     String name = kv.length > 1 ? kv[1].trim() : ("Group " + gid);
                     model.addElement(new Group(gid, name));
             }
+            this.id_groupe = model.firstElement().getId();
         }
         groupList = new JList<>(model);
         groupList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -133,7 +135,10 @@ public class homeScreen extends javax.swing.JFrame {
             }
         });
         jScrollPane1.setViewportView(groupList);
-        new ClientHandle(bf,pw).get_messages(id_groupe);
+        if(!this.id_groupe.equals("0")){
+            new ClientHandle(bf,pw).get_messages(id_groupe);
+        }
+        
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -218,7 +223,7 @@ public class homeScreen extends javax.swing.JFrame {
                 rightPanel.setBackground(Color.DARK_GRAY);
                 rightPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
   
-                JLabel label = new JLabel(parts[2] + ":" + parts[1]);
+                JLabel label = new JLabel(parts[2] + ":" + parts[1] );
                 label.setAlignmentX(Component.RIGHT_ALIGNMENT);
                 label.setBackground(Color.GRAY);
                 label.setForeground(Color.WHITE);
